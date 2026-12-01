@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10243b">
+  <meta name="description" content="Organize arquivos, escolha páginas e confira a prévia antes de baixar um PDF reunido. Tudo no seu navegador.">
+  <link rel="icon" href="/junta-pdf.ico">
+  <title>Junta PDF</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="paper-mark" aria-hidden="true"><i></i></span>Junta PDF</div>
+      <div class="private"><span class="lock" aria-hidden="true"></span> Arquivos no seu dispositivo</div>
+    </div>
+  </header>
+  <main class="main">
+    <div class="intro">
+      <h1>Juntar PDFs</h1>
+      <p>Organize arquivos e páginas, confira a prévia e baixe um único PDF.</p>
+    </div>
+    <div class="workspace">
+      <section class="panel files-panel" aria-labelledby="files-title">
+        <div class="panel-head"><h2 id="files-title">Arquivos</h2><span id="file-count" class="count-pill" hidden></span></div>
+        <div class="files-body">
+          <input type="file" id="picker" accept=".pdf,application/pdf" multiple hidden>
+          <div id="drop-zone" class="drop-zone">
+            <div class="upload-mark" aria-hidden="true">+</div>
+            <button id="add-files" type="button" class="button primary">Adicionar PDFs</button>
+            <span class="muted">ou arraste os arquivos aqui</span>
+          </div>
+          <div class="file-editor" id="file-editor" hidden>
+            <ol class="file-list scroll-list" id="file-list" aria-label="Ordem dos arquivos"></ol>
+            <div class="button-group file-actions">
+              <button id="file-up" class="button plain" type="button">Subir</button>
+              <button id="file-down" class="button plain" type="button">Descer</button>
+              <button id="file-remove" class="button plain" type="button">Remover</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="panel pages-panel" aria-labelledby="pages-title">
+        <div class="panel-head"><h2 id="pages-title">Páginas do arquivo</h2></div>
+        <div class="empty-panel" id="pages-empty">
+          <span class="empty-mark rows-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <p>Selecione um arquivo para escolher e ordenar suas páginas.</p>
+        </div>
+        <div id="pages-editor" class="pages-body" hidden>
+          <div class="source-line"><strong id="source-name"></strong><span id="source-count" class="count-pill"></span></div>
+          <div class="mode-group" role="group" aria-label="Seleção de páginas">
+            <button id="all-pages" class="segment" type="button" aria-pressed="true">Todas em ordem</button>
+            <button id="custom-pages" class="segment" type="button" aria-pressed="false">Escolher páginas</button>
+          </div>
+          <div id="sequence-control" class="sequence-control" hidden>
+            <label for="sequence">Sequência de páginas</label>
+            <input id="sequence" type="text" autocomplete="off" spellcheck="false" placeholder="Ex.: 5, 1-3" aria-describedby="sequence-note">
+            <div id="sequence-note" class="field-note"></div>
+            <div class="button-group page-actions">
+              <button id="page-up" class="button plain" type="button">Subir</button>
+              <button id="page-down" class="button plain" type="button">Descer</button>
+              <button id="page-clear" class="button plain" type="button">Limpar</button>
+            </div>
+          </div>
+          <div class="table-head"><span>Incluir</span><span>Página original</span><span>Ordem</span></div>
+          <ul id="page-list" class="page-list scroll-list" aria-label="Páginas do arquivo"></ul>
+        </div>
+      </section>
+      <section class="panel preview-panel" aria-labelledby="preview-title">
+        <div class="panel-head"><h2 id="preview-title">Prévia</h2></div>
+        <div class="preview-options">
+          <div class="mode-group" role="group" aria-label="Tipo de prévia">
+            <button id="preview-source" class="segment" type="button" aria-pressed="true">Página original</button>
+            <button id="preview-final" class="segment" type="button" aria-pressed="false" aria-disabled="true">PDF reunido</button>
+          </div>
+          <div id="preview-detail" class="preview-detail" hidden>
+            <div class="preview-caption"><strong id="preview-file"></strong><span id="preview-state"></span></div>
+            <button id="preview-toggle" type="button" class="button plain"></button>
+            <select id="final-select" aria-label="Ir para página do PDF reunido" hidden></select>
+          </div>
+        </div>
+        <div id="preview-stage" class="preview-stage">
+          <div id="preview-message" class="preview-message">
+            <span id="preview-illustration" class="empty-mark doc-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+            <strong id="preview-message-title">Sua prévia aparece aqui</strong>
+            <span id="preview-message-text">Adicione PDFs para visualizar as páginas.</span>
+          </div>
+          <div id="paper-track" class="paper-track" hidden><canvas id="pdf-page" aria-label="Imagem da página do PDF"></canvas></div>
+        </div>
+        <div class="preview-footer" id="preview-controls">
+          <div class="button-group">
+            <button id="previous" type="button" class="button plain" disabled>Anterior</button>
+            <span id="page-counter" class="page-counter">—</span>
+            <button id="next" type="button" class="button plain" disabled>Próxima</button>
+          </div>
+          <div class="button-group zoom-controls" role="group" aria-label="Zoom da prévia">
+            <button type="button" id="zoom-out" class="button plain" aria-label="Diminuir zoom" disabled>−</button>
+            <button type="button" id="zoom-fit" class="button plain" disabled>Ajustar</button>
+            <button type="button" id="zoom-in" class="button plain" aria-label="Aumentar zoom" disabled>+</button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div id="notice" class="notice" role="status" hidden></div>
+  </main>
+  <footer class="bottom-bar">
+    <div class="bottom-inner">
+      <div><strong id="summary" aria-live="polite">0 arquivos · 0 páginas no PDF final</strong><p id="export-note">Adicione PDFs para começar.</p></div>
+      <button id="download" class="button primary download" type="button" disabled>Baixar PDF reunido</button>
+    </div>
+  </footer>
+  <dialog id="password-dialog">
+    <form method="dialog" class="password-form">
+      <h2>PDF protegido</h2>
+      <p id="password-label"></p>
+      <label for="password">Senha do PDF</label>
+      <input id="password" type="password" autocomplete="off">
+      <div class="button-group">
+        <button class="button plain" id="cancel-password" type="button">Pular arquivo</button>
+        <button class="button primary" value="unlock" type="submit">Abrir PDF</button>
+      </div>
+    </form>
+  </dialog>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
